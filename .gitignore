@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Large dataset files (too large for GitHub; keep data/splits/ for class labels & demo)
+data/raw/
+data/processed/
+data/safari_annotations/
+data/demo_samples/
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db

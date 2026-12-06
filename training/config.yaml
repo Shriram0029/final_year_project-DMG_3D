@@ -1,0 +1,44 @@
+seed: 42
+
+data:
+  raw_dir: data/raw
+  splits_dir: data/splits
+  cache_dir: data/processed   # one-time frame-extraction cache -- built
+                              # automatically on first run, reused after
+  clip_len: 16
+  frame_size: 112
+  stride: 8          # frame stride between extracted clips per source video
+  val_frac: 0.15
+  test_frac: 0.15
+
+train:
+  epochs: 60
+  patience: 20       # early stopping: stop if val_acc hasn't improved for this many consecutive epochs
+  batch_size: 16
+  lr: 0.00003        # Fine-tuning learning rate (3e-5) for unfreezed backbone
+  weight_decay: 0.001 # Regularization against background memorization
+  num_workers: 4
+  freeze_backbone_epochs: 2  # Stage 1: Linear probe classifier head before unfreezing backbone
+  sparsity_warmup_epochs: 5  # Phase 1: ramp up sparsity loss penalty over first N epochs
+  compile: false             # Phase 2: keep false due to dynamic sparse tensor shapes
+
+model:
+  pretrained: true           # Phase 1: load Kinetics-400 3D-ResNet pretrained weights
+  base_channels: 64          # Native R3D-18 channel count (64 -> 128 -> 256 -> 512, eliminates filter slicing)
+  tile_size: 8
+  ema_alpha: 0.9
+  eps_idle: 0.0002    # calibrated from real SA-FARI clip motion indices;
+                      # recalibrate per-dataset with IdleBypass.calibrate()
+  gamma_init: 0.8
+  gamma_min: 0.6
+  gamma_max: 2.5
+  local_gate: false   # set true to use per-neighborhood thresholding
+  local_window: 9
+  tile_activation_threshold: 0.05
+  sparsity_lambda: 0.03   # weight on the sparsity-budget loss term
+  per_block_gates: true   # root-cause fix: independent re-gating per block
+                          # instead of pure max-pool propagation, which was
+                          # mathematically dilating sparsity toward ~100%
+                          # by block 3 regardless of training (verified:
+                          # a RANDOM mask at 54% density reaches ~95%/100%
+                          # after 1/2 max-pools with zero training involved)

@@ -1,0 +1,15 @@
+Alouatta_caraya
+Alouatta_seniculus
+Aramides_cajaneus
+Bos_taurus
+Crax_blumenbachii
+Crypturellus_soui
+Cuniculus_paca
+Gorilla_gorilla
+Odontophorus_gujanensis
+Ortalis_cinereiceps
+Penelope_jacquacu
+Potos_flavus
+Tapirus_bairdii
+Tayassu_pecari
+Vulpes_vulpes

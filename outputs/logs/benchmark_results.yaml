@@ -1,0 +1,37 @@
+baseline_fps: 987.3015947743188
+baseline_gflops: 3.35611904
+baseline_gpu_available: true
+baseline_gpu_peak_power_w: 32.798
+baseline_gpu_power_w: 22.29414
+baseline_gpu_util_pct: 18.68
+baseline_latency_ms: 8.102893829345703
+baseline_params_m: 14.148047
+baseline_vram_mb: 408.49853515625
+dmg3d_approx_gflops: 2.289852053333333
+dmg3d_avg_active_fraction_per_block:
+- 0.625
+- 0.7625
+- 0.659375
+dmg3d_fps: 687.7633242436217
+dmg3d_gpu_available: true
+dmg3d_gpu_peak_power_w: 67.007
+dmg3d_gpu_power_w: 57.48436000000001
+dmg3d_gpu_util_pct: 66.54
+dmg3d_idle_fraction: 0.0
+dmg3d_latency_ms: 11.631908416748047
+dmg3d_params_m: 14.148495
+dmg3d_vram_mb: 445.25048828125
+dynconv_approx_gflops: 2.4401782186666665
+dynconv_avg_active_fraction_per_block:
+- 1.0
+- 0.18125
+- 1.0
+dynconv_fps: 766.2757159449706
+dynconv_gpu_available: true
+dynconv_gpu_peak_power_w: 59.415
+dynconv_gpu_power_w: 57.942800000000005
+dynconv_gpu_util_pct: 53.14
+dynconv_idle_fraction: 0.0
+dynconv_latency_ms: 10.440106391906738
+dynconv_params_m: 14.148498
+dynconv_vram_mb: 408.49853515625
