@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="ds-t ds-d">
+  <title id="ds-t">Curated 15 Wildlife Species Benchmark</title>
+  <desc id="ds-d">SA-FARI 15-species dataset overview, species directory, train/val/test split bars, and preprocessing strip.</desc>
+  <defs><style>
+    .d-lbl { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; }
+    .d-val { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 22px; font-weight: 700; }
+    .d-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 500; }
+    .d-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; }
+    .d-sci { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 600; }
+    .d-com { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; }
+  </style></defs>
+  <rect width="1200" height="600" rx="10" fill="#FFFFFF" />
+  <rect x="0.5" y="0.5" width="1199" height="599" rx="9.5" fill="none" stroke="rgba(15,23,42,0.12)" />
+
+  <g transform="translate(24, 20)"><rect width="276" height="80" rx="8" fill="#F8FAFC" stroke="rgba(15,23,42,0.12)" /><rect x="0" y="14" width="3.5" height="52" rx="1.75" fill="#059669" /><text x="16" y="24" class="d-lbl" fill="#475569">WILDLIFE SPECIES</text><text x="16" y="50" class="d-val" fill="#0F172A">15</text><text x="16" y="68" class="d-sub" fill="#059669">SA-FARI curated</text></g>
+<g transform="translate(316, 20)"><rect width="276" height="80" rx="8" fill="#F8FAFC" stroke="rgba(15,23,42,0.12)" /><rect x="0" y="14" width="3.5" height="52" rx="1.75" fill="#0284C7" /><text x="16" y="24" class="d-lbl" fill="#475569">SOURCE VIDEOS</text><text x="16" y="50" class="d-val" fill="#0F172A">648</text><text x="16" y="68" class="d-sub" fill="#0284C7">468 / 90 / 90 split</text></g>
+<g transform="translate(608, 20)"><rect width="276" height="80" rx="8" fill="#F8FAFC" stroke="rgba(15,23,42,0.12)" /><rect x="0" y="14" width="3.5" height="52" rx="1.75" fill="#059669" /><text x="16" y="24" class="d-lbl" fill="#475569">EXTRACTED CLIPS</text><text x="16" y="50" class="d-val" fill="#0F172A">28,655</text><text x="16" y="68" class="d-sub" fill="#059669">16-frame clips</text></g>
+<g transform="translate(900, 20)"><rect width="276" height="80" rx="8" fill="#F8FAFC" stroke="rgba(15,23,42,0.12)" /><rect x="0" y="14" width="3.5" height="52" rx="1.75" fill="#0284C7" /><text x="16" y="24" class="d-lbl" fill="#475569">SPATIAL RESOLUTION</text><text x="16" y="50" class="d-val" fill="#0F172A">112 × 112</text><text x="16" y="68" class="d-sub" fill="#0284C7">Stride 8 · 8 workers</text></g>
+
+  <text x="24" y="130" class="d-lbl" fill="#475569">SPECIES DIRECTORY (15 CLASSES — ORDERED BY CLASSES.TXT)</text>
+  <rect x="24" y="144" width="572" height="28" rx="4" fill="#F8FAFC" /><text x="36" y="162" class="d-num" fill="#0284C7">01</text><text x="64" y="162" class="d-sci" fill="#0F172A">Alouatta_caraya</text><text x="582" y="162" text-anchor="end" class="d-com" fill="#475569">Black Howler Monkey</text>
+<rect x="24" y="176" width="572" height="28" rx="4" fill="#F1F5F9" /><text x="36" y="194" class="d-num" fill="#0284C7">02</text><text x="64" y="194" class="d-sci" fill="#0F172A">Alouatta_seniculus</text><text x="582" y="194" text-anchor="end" class="d-com" fill="#475569">Red Howler Monkey</text>
+<rect x="24" y="208" width="572" height="28" rx="4" fill="#F8FAFC" /><text x="36" y="226" class="d-num" fill="#0284C7">03</text><text x="64" y="226" class="d-sci" fill="#0F172A">Aramides_cajaneus</text><text x="582" y="226" text-anchor="end" class="d-com" fill="#475569">Grey-cowled Wood Rail</text>
+<rect x="24" y="240" width="572" height="28" rx="4" fill="#F1F5F9" /><text x="36" y="258" class="d-num" fill="#0284C7">04</text><text x="64" y="258" class="d-sci" fill="#0F172A">Bos_taurus</text><text x="582" y="258" text-anchor="end" class="d-com" fill="#475569">Cattle</text>
+<rect x="24" y="272" width="572" height="28" rx="4" fill="#F8FAFC" /><text x="36" y="290" class="d-num" fill="#0284C7">05</text><text x="64" y="290" class="d-sci" fill="#0F172A">Crax_blumenbachii</text><text x="582" y="290" text-anchor="end" class="d-com" fill="#475569">Red-billed Curassow</text>
+<rect x="24" y="304" width="572" height="28" rx="4" fill="#F1F5F9" /><text x="36" y="322" class="d-num" fill="#0284C7">06</text><text x="64" y="322" class="d-sci" fill="#0F172A">Crypturellus_soui</text><text x="582" y="322" text-anchor="end" class="d-com" fill="#475569">Little Tinamou</text>
+<rect x="24" y="336" width="572" height="28" rx="4" fill="#F8FAFC" /><text x="36" y="354" class="d-num" fill="#0284C7">07</text><text x="64" y="354" class="d-sci" fill="#0F172A">Cuniculus_paca</text><text x="582" y="354" text-anchor="end" class="d-com" fill="#475569">Lowland Paca</text>
+<rect x="24" y="368" width="572" height="28" rx="4" fill="#F1F5F9" /><text x="36" y="386" class="d-num" fill="#0284C7">08</text><text x="64" y="386" class="d-sci" fill="#0F172A">Gorilla_gorilla</text><text x="582" y="386" text-anchor="end" class="d-com" fill="#475569">Western Gorilla</text>
+<rect x="604" y="144" width="572" height="28" rx="4" fill="#F8FAFC" /><text x="616" y="162" class="d-num" fill="#0284C7">09</text><text x="644" y="162" class="d-sci" fill="#0F172A">Odontophorus_gujanensis</text><text x="1162" y="162" text-anchor="end" class="d-com" fill="#475569">Marbled Wood Quail</text>
+<rect x="604" y="176" width="572" height="28" rx="4" fill="#F1F5F9" /><text x="616" y="194" class="d-num" fill="#0284C7">10</text><text x="644" y="194" class="d-sci" fill="#0F172A">Ortalis_cinereiceps</text><text x="1162" y="194" text-anchor="end" class="d-com" fill="#475569">Grey-headed Chachalaca</text>
+<rect x="604" y="208" width="572" height="28" rx="4" fill="#F8FAFC" /><text x="616" y="226" class="d-num" fill="#0284C7">11</text><text x="644" y="226" class="d-sci" fill="#0F172A">Penelope_jacquacu</text><text x="1162" y="226" text-anchor="end" class="d-com" fill="#475569">Spix&#x27;s Guan</text>
+<rect x="604" y="240" width="572" height="28" rx="4" fill="#F1F5F9" /><text x="616" y="258" class="d-num" fill="#0284C7">12</text><text x="644" y="258" class="d-sci" fill="#0F172A">Potos_flavus</text><text x="1162" y="258" text-anchor="end" class="d-com" fill="#475569">Kinkajou</text>
+<rect x="604" y="272" width="572" height="28" rx="4" fill="#F8FAFC" /><text x="616" y="290" class="d-num" fill="#0284C7">13</text><text x="644" y="290" class="d-sci" fill="#0F172A">Tapirus_bairdii</text><text x="1162" y="290" text-anchor="end" class="d-com" fill="#475569">Baird&#x27;s Tapir</text>
+<rect x="604" y="304" width="572" height="28" rx="4" fill="#F1F5F9" /><text x="616" y="322" class="d-num" fill="#0284C7">14</text><text x="644" y="322" class="d-sci" fill="#0F172A">Tayassu_pecari</text><text x="1162" y="322" text-anchor="end" class="d-com" fill="#475569">White-lipped Peccary</text>
+<rect x="604" y="336" width="572" height="28" rx="4" fill="#F8FAFC" /><text x="616" y="354" class="d-num" fill="#0284C7">15</text><text x="644" y="354" class="d-sci" fill="#0F172A">Vulpes_vulpes</text><text x="1162" y="354" text-anchor="end" class="d-com" fill="#475569">Red Fox</text>
+
+  <!-- Split Bars -->
+  <text x="24" y="424" class="d-lbl" fill="#475569">SOURCE VIDEO DISTRIBUTION (648 VIDEOS) — TRAIN 468 (72.2%) · VAL 90 (13.9%) · TEST 90 (13.9%)</text>
+  <rect x="24" y="434" width="832" height="14" rx="3" fill="#059669" />
+  <rect x="858" y="434" width="158" height="14" rx="3" fill="#0284C7" />
+  <rect x="1018" y="434" width="158" height="14" rx="3" fill="#7C3AED" />
+
+  <text x="24" y="476" class="d-lbl" fill="#475569">EXTRACTED CLIP DISTRIBUTION (28,655 CLIPS) — TRAIN 20,769 (72.5%) · VAL 4,077 (14.2%) · TEST 3,809 (13.3%)</text>
+  <rect x="24" y="486" width="834" height="14" rx="3" fill="#059669" />
+  <rect x="860" y="486" width="161" height="14" rx="3" fill="#0284C7" />
+  <rect x="1023" y="486" width="153" height="14" rx="3" fill="#7C3AED" />
+
+  <!-- Preprocessing Strip -->
+  <rect x="24" y="526" width="1152" height="52" rx="8" fill="#F8FAFC" stroke="rgba(15,23,42,0.12)" />
+  <text x="44" y="556" class="d-lbl" fill="#0284C7">PREPROCESSING:</text>
+  <text x="170" y="556" class="d-com" fill="#0F172A">112 × 112 Resolution  ·  Temporal Stride: 8 Frames  ·  Parallel Workers: 8  ·  Cache: data/processed/</text>
+</svg>
