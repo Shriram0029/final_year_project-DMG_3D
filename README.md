@@ -62,11 +62,25 @@ In camera trap footage, **70%–85% of the spatio-temporal volume consists of st
 
 Evaluated on the 15-class curated **SA-FARI camera trap benchmark** (648 source videos, 28,655 extracted 16-frame clips):
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/tables/benchmark-table-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/tables/benchmark-table-light.svg" />
+    <img alt="Overall System Benchmark" src="./assets/readme/tables/benchmark-table-light.svg" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary>Accessible Markdown Data</summary>
+
 | Model Architecture | Gating Paradigm | Top-1 Test Acc (%) | Macro $F_1$ Score | Weighted $F_1$ | Peak Val Acc (%) | Inference GFLOPs | Compute Saved | Throughput (FPS) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Dense 3D-ResNet18** | None (100% Dense) | $80.89\%$ | $0.7708$ | $0.8112$ | $73.94\%$ | $3.356\text{ GFLOPs}$ | $0.0\%$ (Baseline) | $780\text{ FPS}$ |
 | **DynConv-3D** *(CVPR 2020)* | Learned Feature Mask Units | $72.40\%$ | $0.6891$ | $0.7180$ | $69.12\%$ | $2.410\text{ GFLOPs}$ | $-28.2\%$ | $520\text{ FPS}$ |
 | **DMG-3D (Proposed)** | **Differential Motion Gating** | **$\mathbf{80.97\%}$** | **$\mathbf{0.7609}$** | **$\mathbf{0.7992}$** | **$\mathbf{78.81\%}$** | **$\mathbf{2.042\text{ GFLOPs}}$** | **$\mathbf{-39.2\%}$** | **$\mathbf{694\text{ FPS}}$** |
+
+</details>
+
 
 > [!NOTE]
 > **Key Finding:** DMG-3D achieves **$80.97\%$ test accuracy** while consuming **$39.2\%$ fewer FLOPs** than the standard 3D-ResNet18 baseline and achieving **$+8.57\%$ higher accuracy** than the learned gating baseline (DynConv-3D).
@@ -76,6 +90,17 @@ Evaluated on the 15-class curated **SA-FARI camera trap benchmark** (648 source 
 ### 2. Full Per-Class Classification Breakdown
 
 Detailed species-level evaluation on the held-out test set (3,809 clips across 15 species):
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/tables/per-class-table-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/tables/per-class-table-light.svg" />
+    <img alt="Full Per-Class Classification Breakdown" src="./assets/readme/tables/per-class-table-light.svg" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary>Accessible Markdown Data</summary>
 
 | Species Name | Common Name | Test Support | Dense Baseline $F_1$ | DMG-3D (Ours) $F_1$ | Performance Delta |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -95,6 +120,9 @@ Detailed species-level evaluation on the held-out test set (3,809 clips across 1
 | **Penelope_jacquacu** | Spix's Guan | 112 | $66.67\%$ | **$36.73\%$** | $-29.94\%$ |
 | **Odontophorus_gujanensis** | Marbled Wood Quail | 252 | $77.59\%$ | **$47.64\%$** | $-29.95\%$ |
 
+</details>
+
+
 > [!TIP]
 > **Why Camouflaged Species Improved Dramatically:**
 > For cryptic ground birds and mammals (*Crypturellus soui*, *Tapirus bairdii*, *Tayassu pecari*), standard dense 3D-CNNs suffered from heavy background camouflage confusion. DMG-3D's differential motion gating isolates the animal's moving contour from static trees and leaves, resulting in up to **$+46.9\%$ higher $F_1$ score**.
@@ -104,6 +132,17 @@ Detailed species-level evaluation on the held-out test set (3,809 clips across 1
 ### 3. Layer-Wise Spatial Sparsity Distribution
 
 Block-by-block compute savings across the 3 convolutional stages of the network:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/tables/sparsity-table-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/tables/sparsity-table-light.svg" />
+    <img alt="Layer-Wise Spatial Sparsity Distribution" src="./assets/readme/tables/sparsity-table-light.svg" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary>Accessible Markdown Data</summary>
 
 ```
 [Layer / Stage]                [Active Spatial Density]       [Compute Pruned]
@@ -115,6 +154,10 @@ ConvBlock 3 (512 channels)     █████████░░░░░░░�
 -----------------------------------------------------------------------------------
 Overall Model Average          ████████████░░░░░░░░  60.8%    39.2% Total FLOPs Saved
 ```
+
+</details>
+
+
 
 * **Heaviest Layer Benefit:** In ConvBlock 3 (which holds 512 channels and the majority of parameters and FLOPs), active density drops to **$43.1\%$**, cutting over half the compute where it matters most.
 

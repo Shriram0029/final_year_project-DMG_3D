@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" width="1200" height="210" role="img" aria-labelledby="bt-t bt-d">
+  <title id="bt-t">Overall System Benchmark (15 Wildlife Species)</title>
+  <desc id="bt-d">Comparison of Dense 3D-ResNet18, DynConv-3D, and DMG-3D.</desc>
+  <defs><style>
+    .c-h { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; }
+    .c-b { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; }
+    .c-m { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 500; }
+  </style></defs>
+  <rect width="1200" height="210" rx="10" fill="#0B1120" />
+  <rect x="0.5" y="0.5" width="1199" height="209" rx="9.5" fill="none" stroke="rgba(248,250,252,0.12)" />
+  <text x="32" y="34" class="c-h" fill="#94A3B8">MODEL</text>
+  <text x="240" y="34" class="c-h" fill="#94A3B8">GATING PARADIGM</text>
+  <text x="445" y="34" text-anchor="end" class="c-h" fill="#94A3B8">TOP-1 ACC</text>
+  <text x="545" y="34" text-anchor="end" class="c-h" fill="#94A3B8">MACRO F1</text>
+  <text x="645" y="34" text-anchor="end" class="c-h" fill="#94A3B8">WT F1</text>
+  <text x="745" y="34" text-anchor="end" class="c-h" fill="#94A3B8">PEAK VAL</text>
+  <text x="875" y="34" text-anchor="end" class="c-h" fill="#94A3B8">GFLOPS</text>
+  <text x="985" y="34" text-anchor="end" class="c-h" fill="#94A3B8">SAVED</text>
+  <text x="1150" y="34" text-anchor="end" class="c-h" fill="#94A3B8">THROUGHPUT</text>
+  <rect x="16" y="52" width="1168" height="44" rx="6" fill="#111827" /><text x="32" y="79" class="c-b" fill="#F8FAFC">Dense 3D-ResNet18</text><text x="240" y="79" class="c-m" fill="#94A3B8">None (100% Dense)</text><text x="445" y="79" text-anchor="end" class="c-b" fill="#F8FAFC">80.89%</text><text x="545" y="79" text-anchor="end" class="c-m" fill="#F8FAFC">0.7708</text><text x="645" y="79" text-anchor="end" class="c-m" fill="#F8FAFC">0.8112</text><text x="745" y="79" text-anchor="end" class="c-m" fill="#F8FAFC">73.94%</text><text x="875" y="79" text-anchor="end" class="c-b" fill="#F8FAFC">3.356 GFLOPs</text><text x="985" y="79" text-anchor="end" class="c-b" fill="#F8FAFC">0.0%</text><text x="1150" y="79" text-anchor="end" class="c-m" fill="#F8FAFC">780 FPS</text>
+<rect x="16" y="100" width="1168" height="44" rx="6" fill="#162032" /><text x="32" y="127" class="c-b" fill="#F8FAFC">DynConv-3D (CVPR 2020)</text><text x="240" y="127" class="c-m" fill="#94A3B8">Learned Feature Mask</text><text x="445" y="127" text-anchor="end" class="c-b" fill="#F8FAFC">72.40%</text><text x="545" y="127" text-anchor="end" class="c-m" fill="#F8FAFC">0.6891</text><text x="645" y="127" text-anchor="end" class="c-m" fill="#F8FAFC">0.7180</text><text x="745" y="127" text-anchor="end" class="c-m" fill="#F8FAFC">69.12%</text><text x="875" y="127" text-anchor="end" class="c-b" fill="#F8FAFC">2.410 GFLOPs</text><text x="985" y="127" text-anchor="end" class="c-b" fill="#F8FAFC">-28.2%</text><text x="1150" y="127" text-anchor="end" class="c-m" fill="#F8FAFC">520 FPS</text>
+<rect x="16" y="148" width="1168" height="44" rx="6" fill="#0F292E" /><text x="32" y="175" class="c-b" fill="#10B981">DMG-3D (Proposed)</text><text x="240" y="175" class="c-m" fill="#94A3B8">Differential Motion Gate</text><text x="445" y="175" text-anchor="end" class="c-b" fill="#10B981">80.97%</text><text x="545" y="175" text-anchor="end" class="c-m" fill="#F8FAFC">0.7609</text><text x="645" y="175" text-anchor="end" class="c-m" fill="#F8FAFC">0.7992</text><text x="745" y="175" text-anchor="end" class="c-m" fill="#10B981">78.81%</text><text x="875" y="175" text-anchor="end" class="c-b" fill="#10B981">2.042 GFLOPs</text><text x="985" y="175" text-anchor="end" class="c-b" fill="#10B981">-39.2%</text><text x="1150" y="175" text-anchor="end" class="c-m" fill="#F8FAFC">694 FPS</text>
+</svg>
