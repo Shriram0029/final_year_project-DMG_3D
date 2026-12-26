@@ -211,9 +211,9 @@ $$
 \theta_t = \mu_t + \boldsymbol{\gamma} \cdot \sigma_t
 $$
 
-$$
-\mathbf{M} = \text{STE\_Step}(\mathbf{H}_t - \theta_t) = \begin{cases} 1 & \text{if } \mathbf{H}_t(x, y) \ge \theta_t \\ 0 & \text{otherwise} \end{cases}
-$$
+```math
+\mathbf{M} = \mathrm{STE\text{-}Step}(\mathbf{H}_t - \theta_t) = \begin{cases} 1 & \text{if } \mathbf{H}_t(x, y) \ge \theta_t \\ 0 & \text{otherwise} \end{cases}
+```
 
 * **Straight-Through Estimator (STE):** Custom `_STEStep(torch.autograd.Function)` computes hard binary gating decisions in the forward pass while passing unattenuated gradients during backpropagation ($\frac{\partial \mathbf{M}}{\partial \theta} = 1$).
 * **Sensitivity Clamping:** Learnable sensitivity $\boldsymbol{\gamma}$ is clamped to $[\gamma_{\min} = 0.6, \gamma_{\max} = 2.5]$ with $\gamma_{\text{init}} = 0.8$, statistically suppressing the lower $\approx 73\%$ of ambient Gaussian-like noise ($\Phi(0.6) \approx 0.73$) while passing coherent animal motion ($> 0.6\sigma$).
