@@ -318,78 +318,107 @@ model:
 
 ## 🚀 Step-by-Step Execution Guide
 
-### 1. Environment Setup
+### Prerequisites
+
+* **Python & Environment:** Python 3.9+ with Windows PowerShell or Linux/macOS shell.
+* **Deep Learning Stack:** PyTorch `>=2.0.0` and TorchVision `>=0.15.0` (CUDA 11.8 / 12.x recommended for GPU training and benchmarking).
+* **Dataset Directory:** Raw videos placed under `data/raw/` with split definitions in `data/splits/`.
+
+### Step 01 — Environment Setup
+
 ```powershell
-# Create and activate Python virtual environment
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-
-# Install core dependencies
-pip install torch torchvision opencv-python numpy pyyaml matplotlib thop scikit-learn streamlit nvidia-ml-py
+pip install -r requirements.txt
 ```
 
-### 2. Dataset Curation & Frame Cache Generation
+### Step 02 — Dataset Curation & Frame Cache Generation
+
+Builds dataset splits and generates the parallel 112×112 frame cache in `data/processed/`:
+
 ```powershell
-# Build dataset splits and generate parallel frame cache
 python -m datasets.wildlife_dataset
 ```
 
-### 3. Model Training
-```powershell
-# 1. Train Dense Baseline 3D-ResNet18 (~35 mins)
-python -m training.train --model baseline
+### Step 03 — Model Training
 
-# 2. Train Proposed DMG-3D (~45 mins)
-python -m training.train --model dmg3d
+Training durations below are approximate and hardware-dependent:
 
-# 3. Train DynConv-3D Literature Baseline (~45 mins)
-python -m training.train --model dynconv
-```
+* **Dense 3D-ResNet18 Baseline** (~35 mins):
+  ```powershell
+  python -m training.train --model baseline
+  ```
+* **Proposed DMG-3D** (~45 mins):
+  ```powershell
+  python -m training.train --model dmg3d
+  ```
+* **DynConv-3D Literature Baseline** (~45 mins):
+  ```powershell
+  python -m training.train --model dynconv
+  ```
 
-### 4. Hardware & Efficiency Benchmarking
+### Step 04 — Hardware & Efficiency Benchmarking
+
+Measures inference latency, FPS, GFLOPs, and GPU power/VRAM across all three models, saving results to `outputs/logs/benchmark_results.yaml`:
+
 ```powershell
 python -m evaluation.benchmark --models baseline dmg3d dynconv --batch_size 8 --n_iters 50
 ```
 
-### 5. Generate 300 DPI Publication Figures
+### Step 05 — Publication-Quality Figure Generation
+
 ```powershell
 python -m visualization.paper_figures
 ```
-Generates 12 high-resolution publication plots in `outputs/figures/`:
-* `confusion_matrix_dmg3d.png` — 15-class normalized confusion matrix.
-* `efficiency_accuracy_tradeoff.png` — GFLOPs vs. Accuracy Pareto frontier.
-* `per_class_f1_comparison.png` — Per-species F1 score bar comparison.
-* `training_curves_dmg3d.png` — Loss and accuracy convergence curves.
-* `hardware_comparison.png` & `sparsity_comparison.png` — GPU power, throughput, and layer sparsity.
 
-### 6. Weakly-Supervised Spatio-Temporal Bounding Box Localization
+Generates 300 DPI plots in `outputs/figures/`:
+
+| Figure | Purpose |
+| :--- | :--- |
+| [`confusion_matrix_dmg3d.png`](outputs/figures/confusion_matrix_dmg3d.png) | 15-class normalized confusion matrix for DMG-3D |
+| [`efficiency_accuracy_tradeoff.png`](outputs/figures/efficiency_accuracy_tradeoff.png) | GFLOPs vs. Top-1 Accuracy Pareto comparison |
+| [`per_class_f1_comparison.png`](outputs/figures/per_class_f1_comparison.png) | Per-species $F_1$ score bar comparison |
+| [`training_curves_dmg3d.png`](outputs/figures/training_curves_dmg3d.png) | Training/validation loss and accuracy convergence |
+| [`hardware_comparison.png`](outputs/figures/hardware_comparison.png) | GPU power and throughput comparison |
+| [`sparsity_comparison.png`](outputs/figures/sparsity_comparison.png) | Layer-wise spatial sparsity comparison |
+
+### Step 06 — Weakly-Supervised Spatio-Temporal Bounding Box Localization
+
+Generates motion-guided localization overlays (replace the `--video` path with an available local clip):
+
 ```powershell
 python -m evaluation.localization --video data/raw/Vulpes_vulpes/sample_01.mp4 --start_frame 0
 ```
 
-### 7. Interactive Streamlit Live Web Dashboard
+### Step 07 — Interactive Streamlit Dashboard
+
 ```powershell
 streamlit run app.py
 ```
-Open `http://localhost:8501` to test real-time video upload, motion heatmap overlays, tile gating grids, and species classification.
+
+Open `http://localhost:8501` to test video upload, motion heatmap overlays, tile gating grids, and species classification.
 
 ---
 
 ## 📜 Citation & License
 
-If you use DMG-3D or this benchmark in your research, please cite:
+### Provisional Project Citation
+
+If you reference DMG-3D or this benchmark, please use the following provisional project citation:
 
 ```bibtex
-@article{dmg3d2026wildlife,
-  title   = {Differential Motion-Gated 3D-CNNs for Efficient Wildlife Video Classification in Ecological Camera Traps},
-  author  = {DMG-3D Research Team},
-  journal = {arXiv preprint},
-  year    = {2026}
+@misc{dmg3d2026wildlife,
+  title  = {Extended Differential Motion-Gated 3D-CNN (DMG-3D): A Compute-Efficient Motion-Gated Architecture for Wildlife Video Classification},
+  author = {DMG-3D Research Team},
+  year   = {2026},
+  note   = {Final Year Project — Phase 1}
 }
 ```
 
-This project is licensed under the **MIT License**.
+### License & Attribution
 
+* **Project Source Code:** Declared under the **MIT License** in this README *(note: no separate `LICENSE` file is currently present in the repository root)*.
+* **Dataset Attribution:** Curated from the **SA-FARI Camera Trap Dataset**; users must comply with the upstream dataset's terms of use.
 ---
 
 ## 🖼️ Research Output Gallery
