@@ -186,38 +186,70 @@ Overall Model Average          ████████████░░░░�
 
 ## 🔍 Module-by-Module Deep Dive
 
-### 1. In-VRAM Motion History Engine (`models/dmg3d/motion_engine.py`)
+### 1. In-VRAM Motion History Engine ([`models/dmg3d/motion_engine.py`](models/dmg3d/motion_engine.py))
+
+* **Purpose:** Isolates foreground animal motion directly in GPU VRAM without optical flow pre-processing.
 * **Mathematical Formulation:**
-  $$\mathbf{R}_t(x, y) = \frac{1}{C} \sum_{c=1}^{C} \left| \mathbf{I}_t(c, x, y) - \mathbf{I}_{t-1}(c, x, y) \right|$$
-  $$\mathbf{H}_t(x, y) = \alpha \mathbf{H}_{t-1}(x, y) + (1 - \alpha) \mathbf{R}_t(x, y)$$
-* **Vectorized Execution:** Uses a precomputed lower-triangular exponential decay filter $\mathbf{W} \in \mathbb{R}^{T \times T}$ where $\mathbf{W}_{t, k} = \alpha^{t - k} (1 - \alpha)$. The entire 16-frame temporal accumulation is evaluated in a **single parallel einsum (`torch.einsum("tk,bckhw->bcthw", w, diff)`)**, eliminating GPU kernel launch overhead and avoiding slow optical flow pre-processing.
-* **Temporal Memory:** Setting $\alpha = 0.9$ ensures that when an animal pauses, its motion footprint decays slowly ($\approx 35\%$ energy remains after 10 frames), preventing the gating module from dropping temporarily stationary animals.
 
-### 2. Adaptive Dynamic Noise Gate (`models/dmg3d/adaptive_gate.py`)
-* **Statistical Formulation:**
-  $$\theta_{t} = \mu_t + \boldsymbol{\gamma} \cdot \sigma_t$$
-  $$\mathbf{M} = \text{STE\_Step}(\mathbf{H}_t - \theta_t) = \begin{cases} 1 & \text{if } \mathbf{H}_t(x, y) \ge \theta_t \\ 0 & \text{otherwise} \end{cases}$$
+$$
+\mathbf{R}_t(x, y) = \frac{1}{C} \sum_{c=1}^{C} \left| \mathbf{I}_t(c, x, y) - \mathbf{I}_{t-1}(c, x, y) \right|
+$$
+
+$$
+\mathbf{H}_t(x, y) = \alpha \mathbf{H}_{t-1}(x, y) + (1 - \alpha) \mathbf{R}_t(x, y)
+$$
+
+* **Implementation:** Uses a precomputed lower-triangular exponential decay filter $\mathbf{W} \in \mathbb{R}^{T \times T}$ where $\mathbf{W}_{t, k} = \alpha^{t - k} (1 - \alpha)$. The entire 16-frame temporal accumulation is evaluated in a single parallel `torch.einsum("tk,bckhw->bcthw", w, diff)`, eliminating sequential loop overhead.
+* **Temporal Memory:** Setting $\alpha = 0.9$ ensures that when an animal pauses, its motion footprint decays gradually (retaining $\approx 35\%$ energy after 10 frames), preventing the gate from dropping temporarily stationary animals.
+
+### 2. Adaptive Dynamic Noise Gate ([`models/dmg3d/adaptive_gate.py`](models/dmg3d/adaptive_gate.py))
+
+* **Purpose:** Separates coherent animal motion from ambient sensor noise and background foliage sway.
+* **Mathematical Formulation:**
+
+$$
+\theta_t = \mu_t + \boldsymbol{\gamma} \cdot \sigma_t
+$$
+
+$$
+\mathbf{M} = \text{STE\_Step}(\mathbf{H}_t - \theta_t) = \begin{cases} 1 & \text{if } \mathbf{H}_t(x, y) \ge \theta_t \\ 0 & \text{otherwise} \end{cases}
+$$
+
 * **Straight-Through Estimator (STE):** Custom `_STEStep(torch.autograd.Function)` computes hard binary gating decisions in the forward pass while passing unattenuated gradients during backpropagation ($\frac{\partial \mathbf{M}}{\partial \theta} = 1$).
-* **Sensitivity Clamping:** Learnable sensitivity $\boldsymbol{\gamma}$ is clamped to $[\gamma_{\min}=0.6, \gamma_{\max}=2.5]$ with $\gamma_{\text{init}}=0.8$. This statistically cuts off the lower **$73\%$ of ambient sensor noise and leaf sway** ($\Phi(0.6) \approx 0.73$) while passing all coherent animal motion ($>0.6\sigma$).
+* **Sensitivity Clamping:** Learnable sensitivity $\boldsymbol{\gamma}$ is clamped to $[\gamma_{\min} = 0.6, \gamma_{\max} = 2.5]$ with $\gamma_{\text{init}} = 0.8$, statistically suppressing the lower $\approx 73\%$ of ambient Gaussian-like noise ($\Phi(0.6) \approx 0.73$) while passing coherent animal motion ($> 0.6\sigma$).
 
-### 3. Tiled Block-Sparse Realization (`models/dmg3d/sparse_conv.py`)
-* **Coverage-Based Activation:** For each $8\times 8$ spatial tile ($64\text{ pixels}$), the block computes:
-  $$\text{Coverage}(i, j) = \frac{1}{T \times 8 \times 8} \sum_{t, y, x} \mathbf{M}(t, y, x)$$
-  A tile is flagged active if $\text{Coverage}(i, j) > 0.05$ (requires at least $3.2$ active pixels per tile), avoiding false triggers from single-pixel sensor noise.
-* **Dual Execution Fast-Paths:**
-  * **Dense Fast-Path ($100\%$ Active):** Executes `self.block(x)` directly, bypassing memory layout permutations and index gather/scatter copies.
-  * **Zero-Tile Fast-Path ($0\%$ Active):** Returns pre-allocated zero tensors instantly without entering convolution kernels.
-  * **Sparse Gather-Scatter Path ($0 < \text{Active} < 100\%$):** Gathers active spatial tiles via `torch.index_select`, executes 3D convolution, and writes back via `torch.index_copy_`.
+### 3. Tiled Block-Sparse Realization ([`models/dmg3d/sparse_conv.py`](models/dmg3d/sparse_conv.py))
 
-### 4. Mask-Normalized Global Average Pooling (`models/dmg3d/dmg3d_model.py`)
-* **The Problem:** Standard global average pooling divides the feature sum by the entire grid volume ($T \times H \times W$). When $56.9\%$ of tiles are zeroed out, feature magnitudes are cut in half, severely attenuating signals from small animals.
-* **The Solution:** Mask-Normalized Global Average Pooling calculates spatial averages strictly over active foreground volume:
-  $$\mathbf{z}_c = \frac{\sum_{t, h, w} \mathbf{x}_c(t, h, w)}{\sum_{t, h, w} \mathbf{M}_3(t, h, w) + \epsilon}$$
-  Feature vectors entering the classifier maintain full magnitude regardless of whether the animal occupies $20\%$ or $100\%$ of the camera frame.
+* **Purpose:** Translates the binary motion mask $\mathbf{M}$ into structured $8 \times 8$ spatial tile execution.
+* **Mathematical Formulation:**
 
-### 5. Global Scene Idle Bypass (`models/dmg3d/idle_bypass.py`)
-* Evaluates total clip energy $S = \text{mean}(\mathbf{H}_t)$. If $S < \epsilon_{\text{idle}}$ ($0.0002$), the entire 3D-CNN backbone is skipped, returning a calibrated idle logit distribution at **0 FLOPs**.
+$$
+\text{Coverage}(i, j) = \frac{1}{T \times 8 \times 8} \sum_{t, y, x} \mathbf{M}(t, y, x)
+$$
 
+A tile is flagged active if $\text{Coverage}(i, j) > 0.05$ (at least $3.2$ active pixels per $8 \times 8$ tile), avoiding false triggers from single-pixel sensor noise.
+
+| Execution Path | Activation Condition | Execution Mechanism | Computational Behavior |
+| :--- | :--- | :--- | :--- |
+| **Dense Fast-Path** | $100\%$ tiles active | Executes `self.block(x)` directly | Bypasses memory permutations and gather/scatter |
+| **Zero-Tile Fast-Path** | $0\%$ tiles active | Returns pre-allocated zero tensor | Skips 3D convolution kernels entirely |
+| **Sparse Gather-Scatter Path** | $0\% < \text{Active} < 100\%$ | `torch.index_select` → 3D Conv → `torch.index_copy_` | Computes convolutions only on active spatial tiles |
+
+### 4. Mask-Normalized Global Average Pooling ([`models/dmg3d/dmg3d_model.py`](models/dmg3d/dmg3d_model.py))
+
+* **Purpose:** Prevents feature dilution when foreground animals occupy a small fraction of the frame.
+* **Mathematical Formulation:**
+
+$$
+\mathbf{z}_c = \frac{\sum_{t, h, w} \mathbf{x}_c(t, h, w)}{\sum_{t, h, w} \mathbf{M}_3(t, h, w) + \epsilon}
+$$
+
+* **Technical Advantage:** Standard global average pooling divides by the full grid volume ($T \times H \times W$), which halves feature magnitudes when $56.9\%$ of tiles are zeroed out. Dividing strictly by the active foreground volume preserves full feature magnitude regardless of animal size.
+
+### 5. Global Scene Idle Bypass ([`models/dmg3d/idle_bypass.py`](models/dmg3d/idle_bypass.py))
+
+* **Purpose:** Avoids running the 3D-CNN backbone on completely empty camera-trap clips.
+* **Execution Condition:** Evaluates total clip motion energy $S = \text{mean}(\mathbf{H}_t)$. If $S < \epsilon_{\text{idle}}$ ($0.0002$), the 3D-CNN backbone is skipped and calibrated idle logits are returned at **0 backbone FLOPs** (following the lightweight motion energy check).
 ---
 
 ## 🗃️ Curated 15 Wildlife Species Benchmark
