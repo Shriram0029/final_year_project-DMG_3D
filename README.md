@@ -263,24 +263,22 @@ Overall Model Average          ████████████░░░░�
 
 ## 🗃️ Curated 15 Wildlife Species Benchmark
 
-Curated from the **SA-FARI Camera Trap Dataset** by selecting **15 distinct, non-overlapping wildlife species** across primates, ungulates, carnivores, and ground birds:
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dataset/dataset-showcase-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/dataset/dataset-showcase-light.svg" />
+    <img alt="Curated 15 Wildlife Species Benchmark" src="./assets/readme/dataset/dataset-showcase-light.svg" width="100%" />
+  </picture>
+</p>
 
-```
-Species Class Names:
-1. Alouatta_caraya (Black Howler Monkey)      9.  Odontophorus_gujanensis (Marbled Wood Quail)
-2. Alouatta_seniculus (Red Howler Monkey)     10. Ortalis_cinereiceps (Grey-headed Chachalaca)
-3. Aramides_cajaneus (Grey-cowled Wood Rail)  11. Penelope_jacquacu (Spix's Guan)
-4. Bos_taurus (Cattle)                        12. Potos_flavus (Kinkajou)
-5. Crax_blumenbachii (Red-billed Curassow)    13. Tapirus_bairdii (Baird's Tapir)
-6. Crypturellus_soui (Little Tinamou)         14. Tayassu_pecari (White-lipped Peccary)
-7. Cuniculus_paca (Lowland Paca)              15. Vulpes_vulpes (Red Fox)
-8. Gorilla_gorilla (Western Gorilla)
-```
+Extracted at 112×112 resolution with temporal stride 8 frames and cached via multi-threaded `ThreadPoolExecutor(max_workers=8)` in `data/processed/`.
 
-* **Dataset Size:** 648 source MP4 videos (468 Train / 90 Validation / 90 Test).
-* **Total Clips:** **28,655 clips** (20,769 Train / 4,077 Val / 3,809 Test).
-* **High-Throughput Caching:** Extracted at 112×112 resolution with temporal stride 8 frames, cached via multi-threaded `ThreadPoolExecutor(max_workers=8)` in `data/processed/`.
+<details>
+<summary>Accessible Dataset Details</summary>
 
+1. `Alouatta_caraya` (Black Howler Monkey) · 2. `Alouatta_seniculus` (Red Howler Monkey) · 3. `Aramides_cajaneus` (Grey-cowled Wood Rail) · 4. `Bos_taurus` (Cattle) · 5. `Crax_blumenbachii` (Red-billed Curassow) · 6. `Crypturellus_soui` (Little Tinamou) · 7. `Cuniculus_paca` (Lowland Paca) · 8. `Gorilla_gorilla` (Western Gorilla) · 9. `Odontophorus_gujanensis` (Marbled Wood Quail) · 10. `Ortalis_cinereiceps` (Grey-headed Chachalaca) · 11. `Penelope_jacquacu` (Spix's Guan) · 12. `Potos_flavus` (Kinkajou) · 13. `Tapirus_bairdii` (Baird's Tapir) · 14. `Tayassu_pecari` (White-lipped Peccary) · 15. `Vulpes_vulpes` (Red Fox)
+
+</details>
 ---
 
 ## ⚙️ Master Configuration Reference (`training/config.yaml`)
