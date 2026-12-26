@@ -2,10 +2,12 @@
 DMG-3D Research Showcase SVG Asset Generator (Python Standard Library Only).
 
 Generates deterministic, theme-aware (dark & light) SVG assets under assets/readme/:
-- banners/title-dark.svg & title-light.svg (1200x200)
-- statistics/stats-dark.svg & stats-light.svg (1200x120)
-- cards/nav-01..04-dark.svg & light.svg (560x104)
-- illustrations/motion-gating-dark.svg & light.svg (1200x150)
+- banners/title-{dark,light}.svg (1200x200)
+- statistics/stats-{dark,light}.svg (1200x120)
+- cards/nav-01..04-{dark,light}.svg (560x104)
+- illustrations/motion-gating-{dark,light}.svg (1200x150)
+- architecture/dmg3d-architecture-{dark,light}.svg (1200x520)
+- charts/benchmark-{dark,light}.svg (1200x280)
 """
 
 from __future__ import annotations
@@ -19,20 +21,24 @@ THEMES = {
     "dark": {
         "bg": "#0B1120",
         "surface": "#111827",
+        "panel": "#1E293B",
         "text": "#F8FAFC",
         "muted": "#94A3B8",
         "cyan": "#06B6D4",
         "emerald": "#10B981",
-        "border": "rgba(248,250,252,0.12)",
+        "violet": "#8B5CF6",
+        "border": "rgba(248,250,252,0.14)",
     },
     "light": {
         "bg": "#FFFFFF",
         "surface": "#F8FAFC",
+        "panel": "#F1F5F9",
         "text": "#0F172A",
         "muted": "#475569",
         "cyan": "#0284C7",
         "emerald": "#059669",
-        "border": "rgba(15,23,42,0.12)",
+        "violet": "#7C3AED",
+        "border": "rgba(15,23,42,0.14)",
     },
 }
 
@@ -44,7 +50,7 @@ def render_banner(t: dict[str, str]) -> str:
   <defs>
     <style>
       .tag {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; }}
-      .h1 {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.5px; }}
+      .h1 {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }}
       .sub {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15.5px; }}
     </style>
   </defs>
@@ -59,13 +65,12 @@ def render_banner(t: dict[str, str]) -> str:
     <text x="0" y="164" class="tag" fill="{t['emerald']}">IN-VRAM MOTION ENGINE · ADAPTIVE GATE · TILED SPARSE 3D-CNN</text>
   </g>
 
-  <!-- Video Frame Stack & Binary Mask Motif -->
-  <g transform="translate(970, 38)" fill="none">
-    <rect x="0" y="18" width="84" height="64" rx="6" fill="{t['surface']}" stroke="{t['muted']}" stroke-opacity="0.45" />
-    <rect x="16" y="10" width="84" height="64" rx="6" fill="{t['surface']}" stroke="{t['cyan']}" stroke-opacity="0.7" />
-    <rect x="32" y="2" width="84" height="64" rx="6" fill="{t['surface']}" stroke="{t['emerald']}" stroke-width="1.6" />
-    <rect x="52" y="20" width="28" height="24" rx="3" fill="{t['cyan']}" fill-opacity="0.28" stroke="{t['cyan']}" />
-    <text x="66" y="108" text-anchor="middle" class="tag" fill="{t['muted']}">MASK M</text>
+  <g transform="translate(1010, 38)" fill="none">
+    <rect x="0" y="18" width="80" height="62" rx="6" fill="{t['surface']}" stroke="{t['muted']}" stroke-opacity="0.45" />
+    <rect x="14" y="10" width="80" height="62" rx="6" fill="{t['surface']}" stroke="{t['cyan']}" stroke-opacity="0.7" />
+    <rect x="28" y="2" width="80" height="62" rx="6" fill="{t['surface']}" stroke="{t['emerald']}" stroke-width="1.6" />
+    <rect x="46" y="18" width="28" height="24" rx="3" fill="{t['cyan']}" fill-opacity="0.28" stroke="{t['cyan']}" />
+    <text x="64" y="106" text-anchor="middle" class="tag" fill="{t['muted']}">MASK M</text>
   </g>
 </svg>
 """
@@ -181,8 +186,164 @@ def render_motion_illustration(t: dict[str, str]) -> str:
 """
 
 
+def render_architecture(t: dict[str, str]) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="ar-title ar-desc">
+  <title id="ar-title">DMG-3D Complete System Architecture</title>
+  <desc id="ar-desc">End-to-end architecture: Input Video Clip, Motion Gating Front End (Motion History Engine, Adaptive Gate, Idle Bypass), 3D-CNN Backbone (Stem + TiledSparseConv3D Blocks 1-3), and Classification Head.</desc>
+  <defs>
+    <style>
+      .a-h {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 700; }}
+      .a-t {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; }}
+      .a-s {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; }}
+    </style>
+  </defs>
+  <rect width="1200" height="460" rx="12" fill="{t['bg']}" />
+  <rect x="0.5" y="0.5" width="1199" height="459" rx="11.5" fill="none" stroke="{t['border']}" />
+
+  <!-- Top Pipeline -->
+  <g transform="translate(28, 24)">
+    <rect width="150" height="124" rx="8" fill="{t['surface']}" stroke="{t['border']}" />
+    <text x="14" y="26" class="a-t" fill="{t['cyan']}">INPUT CLIP</text>
+    <text x="14" y="50" class="a-s" fill="{t['text']}">(B, 3, 16, 112, 112)</text>
+    <text x="14" y="72" class="a-s" fill="{t['muted']}">Wildlife RGB</text>
+    <text x="14" y="90" class="a-s" fill="{t['muted']}">Video Frames</text>
+  </g>
+  <line x1="178" y1="86" x2="210" y2="86" stroke="{t['cyan']}" stroke-width="2" />
+
+  <g transform="translate(210, 24)">
+    <rect width="340" height="124" rx="8" fill="{t['surface']}" stroke="{t['cyan']}" stroke-opacity="0.5" />
+    <text x="16" y="26" class="a-t" fill="{t['cyan']}">MOTION GATING FRONT END</text>
+    <rect x="16" y="40" width="144" height="66" rx="6" fill="{t['panel']}" stroke="{t['border']}" />
+    <text x="26" y="62" class="a-h" fill="{t['text']}">Motion Engine</text>
+    <text x="26" y="82" class="a-s" fill="{t['muted']}">Diff + EMA (H_t)</text>
+    <rect x="176" y="40" width="148" height="66" rx="6" fill="{t['panel']}" stroke="{t['border']}" />
+    <text x="186" y="62" class="a-h" fill="{t['text']}">Adaptive Gate</text>
+    <text x="186" y="82" class="a-s" fill="{t['muted']}">STE Binary Mask M</text>
+  </g>
+  <line x1="550" y1="86" x2="582" y2="86" stroke="{t['emerald']}" stroke-width="2" />
+
+  <g transform="translate(582, 24)">
+    <rect width="350" height="124" rx="8" fill="{t['surface']}" stroke="{t['emerald']}" stroke-opacity="0.5" />
+    <text x="16" y="26" class="a-t" fill="{t['emerald']}">3D-CNN BACKBONE (TILED SPARSE)</text>
+    <rect x="16" y="40" width="74" height="66" rx="6" fill="{t['panel']}" stroke="{t['border']}" />
+    <text x="53" y="68" text-anchor="middle" class="a-h" fill="{t['text']}">Stem</text>
+    <text x="53" y="86" text-anchor="middle" class="a-s" fill="{t['muted']}">C=64</text>
+    <rect x="98" y="40" width="74" height="66" rx="6" fill="{t['panel']}" stroke="{t['border']}" />
+    <text x="135" y="68" text-anchor="middle" class="a-h" fill="{t['text']}">B1</text>
+    <text x="135" y="86" text-anchor="middle" class="a-s" fill="{t['cyan']}">71.6%</text>
+    <rect x="180" y="40" width="74" height="66" rx="6" fill="{t['panel']}" stroke="{t['border']}" />
+    <text x="217" y="68" text-anchor="middle" class="a-h" fill="{t['text']}">B2</text>
+    <text x="217" y="86" text-anchor="middle" class="a-s" fill="{t['cyan']}">67.8%</text>
+    <rect x="262" y="40" width="74" height="66" rx="6" fill="{t['panel']}" stroke="{t['border']}" />
+    <text x="299" y="68" text-anchor="middle" class="a-h" fill="{t['text']}">B3</text>
+    <text x="299" y="86" text-anchor="middle" class="a-s" fill="{t['emerald']}">43.1%</text>
+  </g>
+  <line x1="932" y1="86" x2="964" y2="86" stroke="{t['violet']}" stroke-width="2" />
+
+  <g transform="translate(964, 24)">
+    <rect width="208" height="124" rx="8" fill="{t['surface']}" stroke="{t['violet']}" stroke-opacity="0.5" />
+    <text x="16" y="26" class="a-t" fill="{t['violet']}">CLASSIFICATION HEAD</text>
+    <text x="16" y="54" class="a-s" fill="{t['text']}">Mask-Norm Global Pool</text>
+    <text x="16" y="76" class="a-s" fill="{t['muted']}">Linear + Softmax</text>
+    <text x="16" y="98" class="a-h" fill="{t['emerald']}">15 Wildlife Species</text>
+  </g>
+
+  <!-- Bottom 4 Sub-Module Details -->
+  <g transform="translate(28, 178)">
+    <rect width="272" height="254" rx="8" fill="{t['surface']}" stroke="{t['border']}" />
+    <text x="16" y="28" class="a-t" fill="{t['cyan']}">(A) MOTION HISTORY ENGINE</text>
+    <text x="16" y="56" class="a-s" fill="{t['text']}">1. Frame Difference: |I_t - I_{{t-1}}|</text>
+    <text x="16" y="80" class="a-s" fill="{t['text']}">2. Lower-triangular EMA einsum</text>
+    <text x="16" y="104" class="a-s" fill="{t['muted']}">Output: H_t (B, 1, T, H, W)</text>
+    <text x="16" y="138" class="a-s" fill="{t['muted']}">Source: motion_engine.py</text>
+  </g>
+
+  <g transform="translate(318, 178)">
+    <rect width="272" height="254" rx="8" fill="{t['surface']}" stroke="{t['border']}" />
+    <text x="16" y="28" class="a-t" fill="{t['emerald']}">(B) ADAPTIVE GATE &amp; BYPASS</text>
+    <text x="16" y="56" class="a-s" fill="{t['text']}">1. Local stats: mu_t, sigma_t</text>
+    <text x="16" y="80" class="a-s" fill="{t['text']}">2. Threshold: theta = mu + gamma*sigma</text>
+    <text x="16" y="104" class="a-s" fill="{t['text']}">3. STE binary mask M</text>
+    <text x="16" y="128" class="a-s" fill="{t['cyan']}">4. Idle Bypass if S_t &lt; eps_idle</text>
+    <text x="16" y="162" class="a-s" fill="{t['muted']}">Source: adaptive_gate.py, idle_bypass.py</text>
+  </g>
+
+  <g transform="translate(608, 178)">
+    <rect width="272" height="254" rx="8" fill="{t['surface']}" stroke="{t['border']}" />
+    <text x="16" y="28" class="a-t" fill="{t['cyan']}">(C) TILED SPARSE 3D-CNN</text>
+    <text x="16" y="56" class="a-s" fill="{t['text']}">1. 8x8 spatial tile coverage &gt; 5%</text>
+    <text x="16" y="80" class="a-s" fill="{t['text']}">2. Dense / Zero / Gather-Scatter</text>
+    <text x="16" y="104" class="a-s" fill="{t['muted']}">3. MaxPool mask downsampling</text>
+    <text x="16" y="138" class="a-s" fill="{t['muted']}">Source: sparse_conv.py</text>
+  </g>
+
+  <g transform="translate(898, 178)">
+    <rect width="274" height="254" rx="8" fill="{t['surface']}" stroke="{t['border']}" />
+    <text x="16" y="28" class="a-t" fill="{t['violet']}">(D) CLASSIFICATION HEAD</text>
+    <text x="16" y="56" class="a-s" fill="{t['text']}">1. Mask-normalized GAP over T,H,W</text>
+    <text x="16" y="80" class="a-s" fill="{t['text']}">2. Linear classifier (15 classes)</text>
+    <text x="16" y="104" class="a-s" fill="{t['muted']}">3. Softmax species probabilities</text>
+    <text x="16" y="138" class="a-s" fill="{t['muted']}">Source: dmg3d_model.py</text>
+  </g>
+</svg>
+"""
+
+
+def render_benchmark_chart(t: dict[str, str]) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="bc-title bc-desc">
+  <title id="bc-title">DMG-3D vs Baselines Benchmark Comparison</title>
+  <desc id="bc-desc">Comparison of Top-1 Test Accuracy and Inference GFLOPs across DMG-3D, Dense 3D-ResNet18, and DynConv-3D.</desc>
+  <defs>
+    <style>
+      .b-h {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; }}
+      .b-l {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 600; }}
+      .b-v {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }}
+    </style>
+  </defs>
+  <rect width="1200" height="240" rx="10" fill="{t['bg']}" />
+  <rect x="0.5" y="0.5" width="1199" height="239" rx="9.5" fill="none" stroke="{t['border']}" />
+
+  <!-- Left: Top-1 Test Accuracy -->
+  <g transform="translate(24, 20)">
+    <rect width="564" height="200" rx="8" fill="{t['surface']}" stroke="{t['border']}" />
+    <text x="20" y="28" class="b-h" fill="{t['muted']}">TOP-1 TEST ACCURACY (%) — HIGHER IS BETTER</text>
+
+    <text x="20" y="68" class="b-l" fill="{t['text']}">DMG-3D (Proposed)</text>
+    <rect x="180" y="54" width="280" height="18" rx="4" fill="{t['emerald']}" />
+    <text x="470" y="68" class="b-v" fill="{t['emerald']}">80.97%</text>
+
+    <text x="20" y="112" class="b-l" fill="{t['text']}">Dense 3D-ResNet18</text>
+    <rect x="180" y="98" width="279" height="18" rx="4" fill="{t['cyan']}" />
+    <text x="469" y="112" class="b-v" fill="{t['cyan']}">80.89%</text>
+
+    <text x="20" y="156" class="b-l" fill="{t['text']}">DynConv-3D</text>
+    <rect x="180" y="142" width="226" height="18" rx="4" fill="{t['muted']}" />
+    <text x="416" y="156" class="b-v" fill="{t['muted']}">65.57%</text>
+  </g>
+
+  <!-- Right: Inference GFLOPs -->
+  <g transform="translate(612, 20)">
+    <rect width="564" height="200" rx="8" fill="{t['surface']}" stroke="{t['border']}" />
+    <text x="20" y="28" class="b-h" fill="{t['muted']}">INFERENCE GFLOPS — LOWER IS BETTER</text>
+
+    <text x="20" y="68" class="b-l" fill="{t['text']}">DMG-3D (Proposed)</text>
+    <rect x="180" y="54" width="182" height="18" rx="4" fill="{t['emerald']}" />
+    <text x="372" y="68" class="b-v" fill="{t['emerald']}">2.04 GFLOPs (-39.2%)</text>
+
+    <text x="20" y="112" class="b-l" fill="{t['text']}">DynConv-3D</text>
+    <rect x="180" y="98" width="215" height="18" rx="4" fill="{t['muted']}" />
+    <text x="405" y="112" class="b-v" fill="{t['muted']}">2.41 GFLOPs (-28.2%)</text>
+
+    <text x="20" y="156" class="b-l" fill="{t['text']}">Dense 3D-ResNet18</text>
+    <rect x="180" y="142" width="300" height="18" rx="4" fill="{t['cyan']}" />
+    <text x="490" y="156" class="b-v" fill="{t['cyan']}">3.36 GFLOPs</text>
+  </g>
+</svg>
+"""
+
+
 def main() -> None:
-    for sub in ("banners", "statistics", "cards", "illustrations"):
+    for sub in ("banners", "statistics", "cards", "illustrations", "architecture", "charts"):
         (OUT_DIR / sub).mkdir(parents=True, exist_ok=True)
     count = 0
     for theme_name, t in THEMES.items():
@@ -191,7 +352,13 @@ def main() -> None:
         (OUT_DIR / "illustrations" / f"motion-gating-{theme_name}.svg").write_text(
             render_motion_illustration(t), encoding="utf-8"
         )
-        count += 3
+        (OUT_DIR / "architecture" / f"dmg3d-architecture-{theme_name}.svg").write_text(
+            render_architecture(t), encoding="utf-8"
+        )
+        (OUT_DIR / "charts" / f"benchmark-{theme_name}.svg").write_text(
+            render_benchmark_chart(t), encoding="utf-8"
+        )
+        count += 5
         for num, title, desc, acc_key in NAV_CARDS:
             (OUT_DIR / "cards" / f"nav-{num}-{theme_name}.svg").write_text(
                 render_nav_card(num, title, desc, acc_key, t), encoding="utf-8"

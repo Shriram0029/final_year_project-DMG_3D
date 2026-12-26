@@ -50,6 +50,14 @@ In camera trap footage, **70%–85% of the spatio-temporal volume consists of st
 
 ## 📊 Complete Experimental Results
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/charts/benchmark-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/charts/benchmark-light.svg" />
+    <img alt="DMG-3D vs Baselines Benchmark Comparison" src="./assets/readme/charts/benchmark-light.svg" width="100%" />
+  </picture>
+</p>
+
 ### 1. Overall System Benchmark (15 Wildlife Species)
 
 Evaluated on the 15-class curated **SA-FARI camera trap benchmark** (648 source videos, 28,655 extracted 16-frame clips):
@@ -113,6 +121,14 @@ Overall Model Average          ████████████░░░░�
 ---
 
 ## 🏛️ System Architecture
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/architecture/dmg3d-architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/architecture/dmg3d-architecture-light.svg" />
+    <img alt="DMG-3D Complete System Architecture" src="./assets/readme/architecture/dmg3d-architecture-light.svg" width="100%" />
+  </picture>
+</p>
 
 ```
 [Raw 16-Frame Video Clip: B x 3 x 16 x 112 x 112]
@@ -341,3 +357,22 @@ If you use DMG-3D or this benchmark in your research, please cite:
 ```
 
 This project is licensed under the **MIT License**.
+
+---
+
+## 🖼️ Research Output Gallery
+
+<table>
+  <tr>
+    <td width="50%" align="center"><strong>DMG-3D Confusion Matrix</strong><br/><a href="outputs/figures/confusion_matrix_dmg3d.png"><img src="outputs/figures/confusion_matrix_dmg3d.png" width="100%" alt="DMG-3D Confusion Matrix" /></a></td>
+    <td width="50%" align="center"><strong>Dense Baseline Confusion Matrix</strong><br/><a href="outputs/figures/confusion_matrix_baseline.png"><img src="outputs/figures/confusion_matrix_baseline.png" width="100%" alt="Baseline Confusion Matrix" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><strong>DMG-3D Training Curves</strong><br/><a href="outputs/figures/training_curves_dmg3d.png"><img src="outputs/figures/training_curves_dmg3d.png" width="100%" alt="DMG-3D Training Curves" /></a></td>
+    <td width="50%" align="center"><strong>Efficiency vs Accuracy Trade-off</strong><br/><a href="outputs/figures/efficiency_accuracy_tradeoff.png"><img src="outputs/figures/efficiency_accuracy_tradeoff.png" width="100%" alt="Efficiency Accuracy Trade-off" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><strong>Layer-Wise Sparsity Comparison</strong><br/><a href="outputs/figures/sparsity_comparison.png"><img src="outputs/figures/sparsity_comparison.png" width="100%" alt="Sparsity Comparison" /></a></td>
+    <td width="50%" align="center"><strong>Per-Class F1 Comparison</strong><br/><a href="outputs/figures/per_class_f1_comparison.png"><img src="outputs/figures/per_class_f1_comparison.png" width="100%" alt="Per-Class F1 Comparison" /></a></td>
+  </tr>
+</table>

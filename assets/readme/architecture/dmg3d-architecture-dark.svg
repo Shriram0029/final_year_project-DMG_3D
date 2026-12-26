@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="ar-title ar-desc">
+  <title id="ar-title">DMG-3D Complete System Architecture</title>
+  <desc id="ar-desc">End-to-end architecture: Input Video Clip, Motion Gating Front End (Motion History Engine, Adaptive Gate, Idle Bypass), 3D-CNN Backbone (Stem + TiledSparseConv3D Blocks 1-3), and Classification Head.</desc>
+  <defs>
+    <style>
+      .a-h { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 700; }
+      .a-t { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; }
+      .a-s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; }
+    </style>
+  </defs>
+  <rect width="1200" height="460" rx="12" fill="#0B1120" />
+  <rect x="0.5" y="0.5" width="1199" height="459" rx="11.5" fill="none" stroke="rgba(248,250,252,0.14)" />
+
+  <!-- Top Pipeline -->
+  <g transform="translate(28, 24)">
+    <rect width="150" height="124" rx="8" fill="#111827" stroke="rgba(248,250,252,0.14)" />
+    <text x="14" y="26" class="a-t" fill="#06B6D4">INPUT CLIP</text>
+    <text x="14" y="50" class="a-s" fill="#F8FAFC">(B, 3, 16, 112, 112)</text>
+    <text x="14" y="72" class="a-s" fill="#94A3B8">Wildlife RGB</text>
+    <text x="14" y="90" class="a-s" fill="#94A3B8">Video Frames</text>
+  </g>
+  <line x1="178" y1="86" x2="210" y2="86" stroke="#06B6D4" stroke-width="2" />
+
+  <g transform="translate(210, 24)">
+    <rect width="340" height="124" rx="8" fill="#111827" stroke="#06B6D4" stroke-opacity="0.5" />
+    <text x="16" y="26" class="a-t" fill="#06B6D4">MOTION GATING FRONT END</text>
+    <rect x="16" y="40" width="144" height="66" rx="6" fill="#1E293B" stroke="rgba(248,250,252,0.14)" />
+    <text x="26" y="62" class="a-h" fill="#F8FAFC">Motion Engine</text>
+    <text x="26" y="82" class="a-s" fill="#94A3B8">Diff + EMA (H_t)</text>
+    <rect x="176" y="40" width="148" height="66" rx="6" fill="#1E293B" stroke="rgba(248,250,252,0.14)" />
+    <text x="186" y="62" class="a-h" fill="#F8FAFC">Adaptive Gate</text>
+    <text x="186" y="82" class="a-s" fill="#94A3B8">STE Binary Mask M</text>
+  </g>
+  <line x1="550" y1="86" x2="582" y2="86" stroke="#10B981" stroke-width="2" />
+
+  <g transform="translate(582, 24)">
+    <rect width="350" height="124" rx="8" fill="#111827" stroke="#10B981" stroke-opacity="0.5" />
+    <text x="16" y="26" class="a-t" fill="#10B981">3D-CNN BACKBONE (TILED SPARSE)</text>
+    <rect x="16" y="40" width="74" height="66" rx="6" fill="#1E293B" stroke="rgba(248,250,252,0.14)" />
+    <text x="53" y="68" text-anchor="middle" class="a-h" fill="#F8FAFC">Stem</text>
+    <text x="53" y="86" text-anchor="middle" class="a-s" fill="#94A3B8">C=64</text>
+    <rect x="98" y="40" width="74" height="66" rx="6" fill="#1E293B" stroke="rgba(248,250,252,0.14)" />
+    <text x="135" y="68" text-anchor="middle" class="a-h" fill="#F8FAFC">B1</text>
+    <text x="135" y="86" text-anchor="middle" class="a-s" fill="#06B6D4">71.6%</text>
+    <rect x="180" y="40" width="74" height="66" rx="6" fill="#1E293B" stroke="rgba(248,250,252,0.14)" />
+    <text x="217" y="68" text-anchor="middle" class="a-h" fill="#F8FAFC">B2</text>
+    <text x="217" y="86" text-anchor="middle" class="a-s" fill="#06B6D4">67.8%</text>
+    <rect x="262" y="40" width="74" height="66" rx="6" fill="#1E293B" stroke="rgba(248,250,252,0.14)" />
+    <text x="299" y="68" text-anchor="middle" class="a-h" fill="#F8FAFC">B3</text>
+    <text x="299" y="86" text-anchor="middle" class="a-s" fill="#10B981">43.1%</text>
+  </g>
+  <line x1="932" y1="86" x2="964" y2="86" stroke="#8B5CF6" stroke-width="2" />
+
+  <g transform="translate(964, 24)">
+    <rect width="208" height="124" rx="8" fill="#111827" stroke="#8B5CF6" stroke-opacity="0.5" />
+    <text x="16" y="26" class="a-t" fill="#8B5CF6">CLASSIFICATION HEAD</text>
+    <text x="16" y="54" class="a-s" fill="#F8FAFC">Mask-Norm Global Pool</text>
+    <text x="16" y="76" class="a-s" fill="#94A3B8">Linear + Softmax</text>
+    <text x="16" y="98" class="a-h" fill="#10B981">15 Wildlife Species</text>
+  </g>
+
+  <!-- Bottom 4 Sub-Module Details -->
+  <g transform="translate(28, 178)">
+    <rect width="272" height="254" rx="8" fill="#111827" stroke="rgba(248,250,252,0.14)" />
+    <text x="16" y="28" class="a-t" fill="#06B6D4">(A) MOTION HISTORY ENGINE</text>
+    <text x="16" y="56" class="a-s" fill="#F8FAFC">1. Frame Difference: |I_t - I_{t-1}|</text>
+    <text x="16" y="80" class="a-s" fill="#F8FAFC">2. Lower-triangular EMA einsum</text>
+    <text x="16" y="104" class="a-s" fill="#94A3B8">Output: H_t (B, 1, T, H, W)</text>
+    <text x="16" y="138" class="a-s" fill="#94A3B8">Source: motion_engine.py</text>
+  </g>
+
+  <g transform="translate(318, 178)">
+    <rect width="272" height="254" rx="8" fill="#111827" stroke="rgba(248,250,252,0.14)" />
+    <text x="16" y="28" class="a-t" fill="#10B981">(B) ADAPTIVE GATE &amp; BYPASS</text>
+    <text x="16" y="56" class="a-s" fill="#F8FAFC">1. Local stats: mu_t, sigma_t</text>
+    <text x="16" y="80" class="a-s" fill="#F8FAFC">2. Threshold: theta = mu + gamma*sigma</text>
+    <text x="16" y="104" class="a-s" fill="#F8FAFC">3. STE binary mask M</text>
+    <text x="16" y="128" class="a-s" fill="#06B6D4">4. Idle Bypass if S_t &lt; eps_idle</text>
+    <text x="16" y="162" class="a-s" fill="#94A3B8">Source: adaptive_gate.py, idle_bypass.py</text>
+  </g>
+
+  <g transform="translate(608, 178)">
+    <rect width="272" height="254" rx="8" fill="#111827" stroke="rgba(248,250,252,0.14)" />
+    <text x="16" y="28" class="a-t" fill="#06B6D4">(C) TILED SPARSE 3D-CNN</text>
+    <text x="16" y="56" class="a-s" fill="#F8FAFC">1. 8x8 spatial tile coverage &gt; 5%</text>
+    <text x="16" y="80" class="a-s" fill="#F8FAFC">2. Dense / Zero / Gather-Scatter</text>
+    <text x="16" y="104" class="a-s" fill="#94A3B8">3. MaxPool mask downsampling</text>
+    <text x="16" y="138" class="a-s" fill="#94A3B8">Source: sparse_conv.py</text>
+  </g>
+
+  <g transform="translate(898, 178)">
+    <rect width="274" height="254" rx="8" fill="#111827" stroke="rgba(248,250,252,0.14)" />
+    <text x="16" y="28" class="a-t" fill="#8B5CF6">(D) CLASSIFICATION HEAD</text>
+    <text x="16" y="56" class="a-s" fill="#F8FAFC">1. Mask-normalized GAP over T,H,W</text>
+    <text x="16" y="80" class="a-s" fill="#F8FAFC">2. Linear classifier (15 classes)</text>
+    <text x="16" y="104" class="a-s" fill="#94A3B8">3. Softmax species probabilities</text>
+    <text x="16" y="138" class="a-s" fill="#94A3B8">Source: dmg3d_model.py</text>
+  </g>
+</svg>
