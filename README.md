@@ -173,56 +173,15 @@ Overall Model Average          ████████████░░░░�
   </picture>
 </p>
 
-```
-[Raw 16-Frame Video Clip: B x 3 x 16 x 112 x 112]
-                        │
-                        ▼
-       ┌─────────────────────────────────┐
-       │     In-VRAM Motion Engine       │ ◄── Vectorized Spatial Difference + EMA Accumulator
-       │   R_t = mean_c |I_t - I_{t-1}|  │     H_t = α·H_{t-1} + (1-α)·R_t (Zero Optical Flow)
-       └────────────────┬────────────────┘
-                        │
-             Global Energy Score S_t
-                        │
-           ┌────────────┴────────────┐
-       [S_t < ε_idle]          [S_t ≥ ε_idle]
-           │                         │
-           ▼                         ▼
-   ┌───────────────┐     ┌───────────────────────┐
-   │  Idle Bypass  │     │ 3D Stem (Dense, C=64) │
-   │ (0 FLOP Exit) │     └───────────┬───────────┘
-   └───────────────┘                 │
-                                     ▼
-                         ┌───────────────────────┐
-                         │ Adaptive Dynamic Gate │ ◄── Statistical Noise Threshold: θ = μ + γ·σ
-                         └───────────┬───────────┘     (Differentiable STE Binary Autograd)
-                                     │ Spatial Tile Mask (M_1)
-                                     ▼
-                         ┌───────────────────────┐
-                         │ TiledSparseConv3D (B1)│ ◄── 71.6% Active Density (Dual Fast-Paths)
-                         └───────────┬───────────┘
-                                     │ MaxPool Mask Downsample + Context Margin
-                                     ▼
-                         ┌───────────────────────┐
-                         │ TiledSparseConv3D (B2)│ ◄── 67.8% Active Density
-                         └───────────┬───────────┘
-                                     │ MaxPool Mask Downsample + Context Margin
-                                     ▼
-                         ┌───────────────────────┐
-                         │ TiledSparseConv3D (B3)│ ◄── 43.1% Active Density (56.9% Saved)
-                         └───────────┬───────────┘
-                                     │
-                                     ▼
-                         ┌───────────────────────┐
-                         │ Mask-Normalized Pool  │ ◄── z = Σ x_active / (Volume_active + ε)
-                         └───────────┬───────────┘     (Zero Feature Dilution)
-                                     │
-                                     ▼
-                         ┌───────────────────────┐
-                         │ Linear Classifier Head│ ──► [15 Wildlife Species Predictions]
-                         └───────────────────────┘
-```
+### Execution Flowchart
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/architecture/dmg3d-flowchart-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/architecture/dmg3d-flowchart-light.svg" />
+    <img alt="DMG-3D Execution Flowchart" src="./assets/readme/architecture/dmg3d-flowchart-light.svg" width="100%" />
+  </picture>
+</p>
 ---
 
 ## 🔍 Module-by-Module Deep Dive
