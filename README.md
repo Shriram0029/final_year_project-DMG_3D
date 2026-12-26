@@ -1,11 +1,44 @@
-# Extended Differential Motion-Gated 3D-CNN (DMG-3D)
-## Real-Time, Energy-Efficient Video Classification for Wildlife Camera Traps
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/banners/title-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/banners/title-light.svg" />
+    <img alt="Extended Differential Motion-Gated 3D-CNN (DMG-3D)" src="./assets/readme/banners/title-light.svg" width="100%" />
+  </picture>
+</p>
 
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-EE4C2C?style=flat&logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![CUDA](https://img.shields.io/badge/CUDA-11.8%20%7C%2012.x-76B900?style=flat&logo=nvidia&logoColor=white)](https://developer.nvidia.com/cuda-zone)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Publication Figures](https://img.shields.io/badge/Paper_Plots-300_DPI-brightgreen)](outputs/figures/)
-[![Streamlit Demo](https://img.shields.io/badge/Streamlit-Live_Dashboard-FF4B4B?style=flat&logo=streamlit&logoColor=white)](app.py)
+<p align="center">
+  <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.0+-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" /></a>
+  <a href="https://developer.nvidia.com/cuda-zone"><img src="https://img.shields.io/badge/CUDA-11.8%20%7C%2012.x-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="CUDA" /></a>
+  <a href="outputs/figures/"><img src="https://img.shields.io/badge/Paper_Plots-300_DPI-brightgreen?style=flat-square" alt="Paper Plots" /></a>
+  <a href="app.py"><img src="https://img.shields.io/badge/Streamlit-Demo_App-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit Demo" /></a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/statistics/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/statistics/stats-light.svg" />
+    <img alt="DMG-3D Verified Experimental Metrics" src="./assets/readme/statistics/stats-light.svg" width="100%" />
+  </picture>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><a href="#-system-architecture"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/cards/nav-01-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/readme/cards/nav-01-light.svg" /><img alt="01 Architecture and Motion Gating" src="./assets/readme/cards/nav-01-light.svg" width="100%" /></picture></a></td>
+    <td width="50%"><a href="#-complete-experimental-results"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/cards/nav-02-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/readme/cards/nav-02-light.svg" /><img alt="02 Experimental Results" src="./assets/readme/cards/nav-02-light.svg" width="100%" /></picture></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="outputs/figures/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/cards/nav-03-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/readme/cards/nav-03-light.svg" /><img alt="03 Research Output Gallery" src="./assets/readme/cards/nav-03-light.svg" width="100%" /></picture></a></td>
+    <td width="50%"><a href="#-master-configuration-reference-trainingconfigyaml"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/readme/cards/nav-04-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/readme/cards/nav-04-light.svg" /><img alt="04 Reproducibility and Setup" src="./assets/readme/cards/nav-04-light.svg" width="100%" /></picture></a></td>
+  </tr>
+</table>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/illustrations/motion-gating-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/illustrations/motion-gating-light.svg" />
+    <img alt="Conceptual Differential Motion Gating Pipeline" src="./assets/readme/illustrations/motion-gating-light.svg" width="100%" />
+  </picture>
+</p>
 
 **Extended Differential Motion-Gated 3D-CNN (DMG-3D)** is a parameter-efficient, GPU-accelerated video classification framework designed for edge deployment and high-throughput video processing in ecological wildlife camera traps. 
 
